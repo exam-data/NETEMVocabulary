@@ -1,8 +1,8 @@
 # 考研英语词汇数据 · NETEMVocabulary
 
-收录《2024 年全国硕士研究生招生考试英语（一）考试大纲词汇表》全部 **5530 词**，根据四六级、考研英语、专四专八约 200 套试卷文本统计词频并排序，附英式音标、释义、其他拼写、语义分类、CEFR 等级、学术 / 高级词汇标记和例句。
+按《2025 年全国硕士研究生招生考试英语（一）考试大纲》附录 1 整理，共 **5532 个主词**。附英式音标、释义、[其他拼写](docs/sources.md#其他拼写)、语义分类、CEFR 等级、学术 / 高级词汇标记和例句。
 
-前 **2444** 词在试卷文本中出现 40 次以上，平均每做 5 套试卷就会遇到一次，是真正的高频词汇。词频统计使用了词形还原，与原卷逐字计数略有差异。
+词频按考研英语、大学英语四级和六级、英语专业四级和八级五类真题的总出现次数计算。统计时合并同一单词的不同词形。共有 **2444** 个词出现了至少 40 次。
 
 词表浏览、Word / SQL 导出等工具见 [vocabulary-tools](https://github.com/exam-data/vocabulary-tools)，PDF 版本见 [Releases](https://github.com/exam-data/NETEMVocabulary/releases)。
 
@@ -10,12 +10,12 @@
 
 | 词表 | 词数 | JSON | MySQL SQL |
 | --- | ---: | --- | --- |
-| 完整词表 · 词频顺序 | 5530 | [netem_full_list.json](netem_full_list.json) | [SQL](data/sql/netem_full_list.sql) |
-| 完整词表 · 智能重排 | 5530 | [netem_reranked.json](netem_reranked.json) | [SQL](data/sql/netem_reranked.sql) |
-| 高中课标以外词汇 · 词频顺序 | 2697 | [netem_beyond_ks3000.json](netem_beyond_ks3000.json) | [SQL](data/sql/netem_beyond_ks3000.sql) |
-| 高中课标以外词汇 · 智能重排 | 2697 | [netem_beyond_ks3000_reranked.json](netem_beyond_ks3000_reranked.json) | [SQL](data/sql/netem_beyond_ks3000_reranked.sql) |
-| 真题核心词汇 · 词频顺序 | 3050 | [netem_core.json](data/core/netem_core.json) | [SQL](data/sql/netem_core.sql) |
-| 真题核心词汇 · 智能重排 | 3050 | [netem_core_reranked.json](data/core/netem_core_reranked.json) | [SQL](data/sql/netem_core_reranked.sql) |
+| 完整词表 · 词频顺序 | 5532 | [netem_full_list.json](netem_full_list.json) | [SQL](data/sql/netem_full_list.sql) |
+| 完整词表 · 智能重排 | 5532 | [netem_reranked.json](netem_reranked.json) | [SQL](data/sql/netem_reranked.sql) |
+| 高中课标以外词汇 · 词频顺序 | 2699 | [netem_beyond_ks3000.json](netem_beyond_ks3000.json) | [SQL](data/sql/netem_beyond_ks3000.sql) |
+| 高中课标以外词汇 · 智能重排 | 2699 | [netem_beyond_ks3000_reranked.json](netem_beyond_ks3000_reranked.json) | [SQL](data/sql/netem_beyond_ks3000_reranked.sql) |
+| 真题核心词汇 · 词频顺序 | 3051 | [netem_core.json](data/core/netem_core.json) | [SQL](data/sql/netem_core.sql) |
+| 真题核心词汇 · 智能重排 | 3051 | [netem_core_reranked.json](data/core/netem_core_reranked.json) | [SQL](data/sql/netem_core_reranked.sql) |
 
 - **词频顺序**：按试卷文本中的出现频次排列。
 - **智能重排**：综合词频、CEFR 难度、学术词汇（NAWL）和高级词汇（C1/C2）调整学习顺序。
@@ -45,13 +45,14 @@ print(len(words), words[0]["单词"], words[0]["释义"])
 
 ## 例句
 
-每个词附一条英文例句、中文翻译和出处：
+词条包含英文例句、中文翻译和来源字段。下表按例句来源统计。
 
 | 来源 | 词数 | 说明 |
 | --- | ---: | --- |
-| 真题 | 5112 | 考研英语 1998–2025、四六级、专四专八；优先题干和正确选项，其次正文 |
-| 新闻 | 282 | BBC、Reuters、Brown 语料库新闻样本、中国日报 |
-| 语料 | 135 | Tatoeba、Brown、古登堡计划公版文学及官方英文文本 |
+| 真题 | 5115 | 考研英语 1998–2025、四六级、专四专八；优先题干和正确选项，其次正文 |
+| 新闻 | 279 | BBC、Reuters、Brown 语料库新闻样本、中国日报 |
+| 语料 | 137 | Tatoeba、Brown、古登堡计划公版文学、官方英文文本及有道双语例句 |
+| 未注明 | 1 | 来源字段为 `无` |
 
 `例句来源` 记录具体出处，如 `真题 2013英语二·Text 4·第37题·C选项·选项`、`新闻 BBC（2004—2005）·tech/288`。中文翻译为机器翻译。详细规则见 [来源说明](docs/sources.md)。
 
@@ -72,7 +73,7 @@ NETEMVocabulary/
 └── LICENSE                        # 数据许可
 ```
 
-校验、智能重排、拼写变体及 Word / SQL 导出工具位于 [vocabulary-tools](https://github.com/exam-data/vocabulary-tools)。
+校验、智能重排及 Word / SQL 导出工具位于 [vocabulary-tools](https://github.com/exam-data/vocabulary-tools)。
 
 ## 许可与参与
 

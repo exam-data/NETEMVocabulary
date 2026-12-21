@@ -2,13 +2,24 @@
 
 ## 基础词表与词频
 
-基础词表取自《2024 年全国硕士研究生招生考试英语（一）考试大纲词汇表》，共 5530 词。词频来自四六级、考研英语、专四专八约 200 套试卷的文本统计，使用词形还原，因此与原卷中的逐字计数略有差异。前 2444 词在统计语料中出现至少 40 次，约相当于每 5 套试卷遇到一次。
+主词和其他拼写按 2025 年英语（一）考试大纲附录 1 整理。原表有 5533 条，合并两条以 `resume` 为主词的记录后，共 5532 个主词。
 
-释义经过人工初步校对。其他拼写参考 [spelling-variations](https://github.com/awxiaoxian2020/spelling-variations/blob/dev/src/bydictionary.json) 填充。`真题次数` 为 2005–2023 年考研真题词表中的出现次数，与词频、例句来源是不同口径。
+词频合并考研英语、大学英语四级、大学英语六级、英语专业四级、英语专业八级五类真题的出现次数。原词库统计了约 200 套试卷，做过词形还原。完整词表有 2444 个词出现了至少 40 次。与 [CETVocabulary](https://github.com/exam-data/CETVocabulary) 共有的 4573 个主词，词频逐一核对一致。
+
+释义经过人工初步校对。`真题次数` 为 2005–2023 年考研真题词表中的出现次数，与词频、例句来源是不同口径。
+
+## 其他拼写
+
+主词与 `其他拼写` 均取自 2025 年英语（一）考试大纲附录 1 的[词汇表转录稿](https://github.com/DzmingLi/kaoyan-english1-official-resources/blob/a12e4f4b11c44908747804244c0b10a70df597f7/%E8%AF%8D%E6%B1%87%E8%A1%A8.org)。完整词表共 148 个主词有此字段的非空值，合计 154 个并列形式。
+
+- 展开括号、斜线和省略词尾，去掉主词本身，保留大小写、重音符号和原有顺序。例如 `colo(u)r` 在 `color` 下记为 `colour`，`analyse / -yze` 在 `analyse` 下记为 `analyze`。
+- 只录入同一条中列出的形式。考纲也并列简称和相关词，如 `television / TV` 和 `actor / actress`，这些形式未必能在句中互换。
+- `resume` 与 `resume / résumé` 合用一个主词，取 `résumé`。独立词条不反向补写，例如 `cheque` 下记录 `check`，单列的 `check` 保持空值。
+- 无并列形式或未匹配到考纲条目时，JSON 写 `null`，SQL 写 `NULL`。各子集和重排版按主词同步。
 
 ## 例句
 
-每个词附一条真实文本中的英文例句。按以下顺序选取，前一类找不到合适用例时才使用后一类：
+例句按以下顺序选取。
 
 1. 考研英语真题（1998–2025 年，英语一、英语二）
 2. 大学英语四、六级真题
@@ -18,11 +29,12 @@
 
 | 来源 | 主表词数 |
 | --- | ---: |
-| 考研英语 | 4194 |
-| 四六级 | 698 |
+| 考研英语 | 4196 |
+| 四六级 | 699 |
 | 专四专八 | 220 |
-| 新闻 | 282 |
-| 其他公开语料 | 135 |
+| 新闻 | 279 |
+| 其他公开语料 | 137 |
+| 未注明 | 1 |
 
 ### 真题
 
@@ -46,11 +58,12 @@
 | 来源 | 类别 | 词数 | 文本范围与定位 |
 | --- | --- | ---: | --- |
 | [BBC / UCD](http://mlg.ucd.ie/datasets/bbc.html) | 新闻 | 129 | 2004—2005 年新闻；主题 / 文档编号 |
-| [Reuters-21578 / NLTK](https://www.nltk.org/nltk_data/) | 新闻 | 69 | 1987 年报道；training / test 文档编号 |
-| [Brown / NLTK](https://www.nltk.org/nltk_data/) | 新闻 82，语料 18 | 100 | 1961 年多体裁样本；类别和文档编号 |
+| [Reuters-21578 / NLTK](https://www.nltk.org/nltk_data/) | 新闻 | 67 | 1987 年报道；training / test 文档编号 |
+| [Brown / NLTK](https://www.nltk.org/nltk_data/) | 新闻 81，语料 18 | 99 | 1961 年多体裁样本；类别和文档编号 |
 | 中国日报 | 新闻 | 2 | [海洋技术报道](https://www.chinadaily.com.cn/a/202212/21/WS63a23f55a31057c47eba559c.html)、[经济评论](https://www.chinadaily.com.cn/a/202206/10/WS62a29d89a310fd2b29e61d94.html) |
-| [Tatoeba](https://tatoeba.org/en/downloads) | 语料 | 108 | 英文 CC0 子集；句子 ID |
+| [Tatoeba](https://tatoeba.org/en/downloads) | 语料 | 109 | 英文 CC0 子集；句子 ID |
 | [Gutenberg / NLTK](https://www.nltk.org/nltk_data/) | 语料 | 6 | 公版文学；作品文件名 |
+| 有道双语例句 | 语料 | 1 | 词条 `radioactive` |
 | 官方英文文本 | 语料 | 3 | [《中国共产党章程》（2017）](https://www.idcpc.org.cn/english2023/tjzl/cpcjj/PartyConstitution/)、[《中国新型政党制度》白皮书（2021）](https://english.www.gov.cn/archive/whitepaper/202106/25/content_WS60d68273c6d0df57f98dbea5.html) |
 
 新闻语料均为历史文本。

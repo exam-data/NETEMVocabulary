@@ -4,16 +4,16 @@
     {
       "id": "full",
       "name": "完整词表（词频顺序）",
-      "count": 5530,
+      "count": 5532,
       "json": "netem_full_list.json",
-      "list_key": "5530考研词汇词频排序表",
+      "list_key": "5532考研词汇词频排序表",
       "sql": "data/sql/netem_full_list.sql",
       "table": "netem_full_list"
     },
     {
       "id": "reranked",
       "name": "完整词表（智能重排）",
-      "count": 5530,
+      "count": 5532,
       "json": "netem_reranked.json",
       "list_key": "词汇表",
       "sql": "data/sql/netem_reranked.sql",
@@ -22,7 +22,7 @@
     {
       "id": "beyond",
       "name": "高中课标以外词汇",
-      "count": 2697,
+      "count": 2699,
       "json": "netem_beyond_ks3000.json",
       "list_key": "考研超课标词表（课标3000以外）",
       "sql": "data/sql/netem_beyond_ks3000.sql",
@@ -31,7 +31,7 @@
     {
       "id": "beyond-reranked",
       "name": "高中课标以外词汇（智能重排）",
-      "count": 2697,
+      "count": 2699,
       "json": "netem_beyond_ks3000_reranked.json",
       "list_key": "词汇表",
       "sql": "data/sql/netem_beyond_ks3000_reranked.sql",
@@ -40,7 +40,7 @@
     {
       "id": "core",
       "name": "真题核心词汇（词频顺序）",
-      "count": 3050,
+      "count": 3051,
       "json": "data/core/netem_core.json",
       "list_key": "考研真题核心词汇词频排序表",
       "sql": "data/sql/netem_core.sql",
@@ -49,7 +49,7 @@
     {
       "id": "core-reranked",
       "name": "真题核心词汇（智能重排）",
-      "count": 3050,
+      "count": 3051,
       "json": "data/core/netem_core_reranked.json",
       "list_key": "词汇表",
       "sql": "data/sql/netem_core_reranked.sql",
