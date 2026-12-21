@@ -55,5 +55,6 @@
       "sql": "data/sql/netem_core_reranked.sql",
       "table": "netem_core_reranked"
     }
-  ]
+  ],
+  "source_originals": "data/source-originals.json"
 }
